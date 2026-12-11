@@ -5,7 +5,7 @@
     <Title>GMT Ground Maintenance Tool 0.3.1 (MinGW)</Title>
     <Publisher>GMT</Publisher>
     <StartMenuDir>GMT (MinGW)</StartMenuDir>
-    <TargetDir>@ApplicationsDirX64@/GMT/MinGW</TargetDir>
+    <TargetDir>@HomeDir@/AppData/Local/Programs/GMT/MinGW</TargetDir>
     <MaintenanceToolName>GMTMaintenanceTool</MaintenanceToolName>
     <WizardStyle>Modern</WizardStyle>
     <AllowNonAsciiCharacters>true</AllowNonAsciiCharacters>

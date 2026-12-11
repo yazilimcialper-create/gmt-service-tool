@@ -54,7 +54,7 @@ foreach ($k in $kits) {
     <Title>GMT Ground Maintenance Tool $Version ($id)</Title>
     <Publisher>GMT</Publisher>
     <StartMenuDir>GMT ($id)</StartMenuDir>
-    <TargetDir>@ApplicationsDirX64@/GMT/$id</TargetDir>
+    <TargetDir>@HomeDir@/AppData/Local/Programs/GMT/$id</TargetDir>
     <MaintenanceToolName>GMTMaintenanceTool</MaintenanceToolName>
     <WizardStyle>Modern</WizardStyle>
     <AllowNonAsciiCharacters>true</AllowNonAsciiCharacters>
@@ -71,6 +71,7 @@ foreach ($k in $kits) {
     <ReleaseDate>$Today</ReleaseDate>
     <Default>true</Default>
     <ForcedInstallation>true</ForcedInstallation>
+    <RequiresAdminRights>false</RequiresAdminRights>
     <Script>installscript.qs</Script>
 </Package>
 "@

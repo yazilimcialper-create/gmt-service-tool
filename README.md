@@ -37,7 +37,7 @@ Betikler derledikten sonra `windeployqt` ile gerekli Qt dosyalarını exe'nin ya
 Aynı anda yalnızca bir GMT'yi `--auto` ile açın (sanal CAN hattı paylaşılır).
 
 ## Kurulum dosyaları (setup)
-`make_setups.bat` Qt Installer Framework 4.7 ile üç derleme için ayrı offline setup üretir (`setups\`). Yapılandırma `installer\make_setups.ps1` içindedir.
+`make_setups.bat` Qt Installer Framework 4.7 ile üç derleme için ayrı offline setup üretir (`setups\`). Setup'lar yönetici izni istemez; kullanıcı klasörüne (`%LOCALAPPDATA%\Programs\GMT\<derleyici>`) kurulur, kısayollar kullanıcının Başlat menüsüne ve masaüstüne eklenir. Yapılandırma `installer\make_setups.ps1` içindedir.
 
 ## Klasör yapısı
 - `src/ccp` — CCP tanımları, master, ölçüm

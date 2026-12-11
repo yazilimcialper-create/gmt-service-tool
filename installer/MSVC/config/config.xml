@@ -5,7 +5,7 @@
     <Title>GMT Ground Maintenance Tool 0.3.1 (MSVC)</Title>
     <Publisher>GMT</Publisher>
     <StartMenuDir>GMT (MSVC)</StartMenuDir>
-    <TargetDir>@ApplicationsDirX64@/GMT/MSVC</TargetDir>
+    <TargetDir>@HomeDir@/AppData/Local/Programs/GMT/MSVC</TargetDir>
     <MaintenanceToolName>GMTMaintenanceTool</MaintenanceToolName>
     <WizardStyle>Modern</WizardStyle>
     <AllowNonAsciiCharacters>true</AllowNonAsciiCharacters>
