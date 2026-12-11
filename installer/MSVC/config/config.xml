@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Installer>
+    <Name>GMT Ground Maintenance Tool (MSVC)</Name>
+    <Version>0.3.1</Version>
+    <Title>GMT Ground Maintenance Tool 0.3.1 (MSVC)</Title>
+    <Publisher>GMT</Publisher>
+    <StartMenuDir>GMT (MSVC)</StartMenuDir>
+    <TargetDir>@ApplicationsDirX64@/GMT/MSVC</TargetDir>
+    <MaintenanceToolName>GMTMaintenanceTool</MaintenanceToolName>
+    <WizardStyle>Modern</WizardStyle>
+    <AllowNonAsciiCharacters>true</AllowNonAsciiCharacters>
+</Installer>

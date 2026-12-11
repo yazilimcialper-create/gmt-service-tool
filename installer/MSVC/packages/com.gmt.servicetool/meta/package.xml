@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Package>
+    <DisplayName>GMT Ground Maintenance Tool (MSVC)</DisplayName>
+    <Description>CAN/CCP servis aracı, dahili sanal ECU ile. Derleyici: MSVC, Qt 6.8.3.</Description>
+    <Version>0.3.1</Version>
+    <ReleaseDate>2026-12-11</ReleaseDate>
+    <Default>true</Default>
+    <ForcedInstallation>true</ForcedInstallation>
+    <Script>installscript.qs</Script>
+</Package>

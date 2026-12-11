@@ -1,0 +1,17 @@
+# Derleme çıktıları
+build/
+build-*/
+*.exe
+*.dll
+*.user
+*.user.*
+.qtc*/
+CMakeUserPresets.json
+
+# Setup çıktıları ve installer veri klasörleri (make_setups.bat yeniden üretir)
+setups/
+installer/*/packages/*/data/
+
+# Ekran görüntüleri
+gmt_ekran*.png
+gmt_hakkinda*.png
