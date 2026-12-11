@@ -15,3 +15,4 @@ installer/*/packages/*/data/
 # Ekran görüntüleri
 gmt_ekran*.png
 gmt_hakkinda*.png
+installer/*/symbols/

@@ -39,6 +39,9 @@ Aynı anda yalnızca bir GMT'yi `--auto` ile açın (sanal CAN hattı paylaşıl
 ## Kurulum dosyaları (setup)
 `make_setups.bat` Qt Installer Framework 4.7 ile üç derleme için ayrı offline setup üretir (`setups\`). Setup'lar yönetici izni istemez; kullanıcı klasörüne (`%LOCALAPPDATA%\Programs\GMT\<derleyici>`) kurulur, kısayollar kullanıcının Başlat menüsüne ve masaüstüne eklenir. Yapılandırma `installer\make_setups.ps1` içindedir.
 
+## Hata ayıklama sembolleri
+Release derlemeleri GMT_DEBUG_SYMBOLS (varsayılan AÇIK) ile sembol dosyası da üretir: MSVC ve LLVM-MinGW `gmt.pdb` (Visual Studio / WinDbg), MinGW `gmt.debug` (gdb, exe'de .gnu_debuglink var); üçünde de `gmt.map`. Optimizasyon değişmez. `make_setups.bat` bunları setup'a koymaz, `setups\GMT-<sürüm>-<derleyici>-symbols.zip` olarak ayrıca paketler (içindeki BENIOKU.txt eşleşen exe'nin SHA256'sını verir).
+
 ## Klasör yapısı
 - `src/ccp` — CCP tanımları, master, ölçüm
 - `src/ecu` — sanal ECU, bellek haritası, yazılım paketi (.gmtsw)

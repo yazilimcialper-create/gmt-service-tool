@@ -14,13 +14,13 @@ $VcCrt = Get-ChildItem 'C:\Program Files (x86)\Microsoft Visual Studio\2022\Buil
          Sort-Object FullName | Select-Object -Last 1
 
 $kits = @(
-    @{ Id='MinGW';      Build='build';      Qt='C:\Qt\6.8.3\mingw_64';
+    @{ Id='MinGW';      Build='build';      Compiler='MinGW-w64 GCC 13.1.0'; Symbols=@('gmt.debug','gmt.map');      Qt='C:\Qt\6.8.3\mingw_64';
        Runtime=@('C:\Qt\Tools\mingw1310_64\bin\libgcc_s_seh-1.dll','C:\Qt\Tools\mingw1310_64\bin\libstdc++-6.dll','C:\Qt\Tools\mingw1310_64\bin\libwinpthread-1.dll');
        Deploy=@('--release') },
-    @{ Id='MSVC';       Build='build-msvc'; Qt='C:\Qt\6.8.3\msvc2022_64';
+    @{ Id='MSVC';       Build='build-msvc'; Compiler='MSVC 19.44 (Visual Studio 2022)'; Symbols=@('gmt.pdb','gmt.map'); Qt='C:\Qt\6.8.3\msvc2022_64';
        Runtime=@("$($VcCrt.FullName)\msvcp140.dll","$($VcCrt.FullName)\msvcp140_1.dll","$($VcCrt.FullName)\msvcp140_2.dll","$($VcCrt.FullName)\vcruntime140.dll","$($VcCrt.FullName)\vcruntime140_1.dll");
        Deploy=@('--release') },
-    @{ Id='LLVM-MinGW'; Build='build-llvm'; Qt='C:\Qt\6.8.3\llvm-mingw_64';
+    @{ Id='LLVM-MinGW'; Build='build-llvm'; Compiler='LLVM-MinGW Clang 17.0.6'; Symbols=@('gmt.pdb','gmt.map'); Qt='C:\Qt\6.8.3\llvm-mingw_64';
        Runtime=@('C:\Qt\Tools\llvm-mingw1706_64\x86_64-w64-mingw32\bin\libc++.dll','C:\Qt\Tools\llvm-mingw1706_64\x86_64-w64-mingw32\bin\libunwind.dll');
        Deploy=@() }   # llvm-mingw eklentileri --release ile tanınmıyor; otomatik algılama kullanılır
 )
@@ -106,4 +106,27 @@ Component.prototype.createOperations = function()
     & $Ifw --offline-only -c (Join-Path $cfg 'config.xml') -p (Join-Path $base 'packages') $out
     if ($LASTEXITCODE -ne 0) { throw "binarycreator başarısız: $id" }
     "{0}  {1:N1} MB" -f $out, ((Get-Item $out).Length / 1MB)
+
+    # 4) Sembol paketi (setup'ın içine girmez): PDB/.debug + MAP + BENIOKU.txt
+    $exe  = Join-Path $data 'gmt.exe'
+    $sha  = (Get-FileHash -Algorithm SHA256 $exe).Hash
+    $stage = Join-Path $base 'symbols'
+    New-Item -ItemType Directory -Force $stage | Out-Null
+    foreach ($s in $k.Symbols) { Copy-Item -LiteralPath (Join-Path $Root "$($k.Build)\$s") $stage }
+    $how = if ($id -eq 'MinGW') { 'gmt.debug: DWARF sembolleri (gdb). gmt.exe ile aynı klasöre koyun; gdb .gnu_debuglink ile otomatik bulur.' }
+           else { 'gmt.pdb: CodeView sembolleri (Visual Studio / WinDbg). gmt.exe ile aynı klasöre ya da sembol yoluna koyun.' }
+    $readme = @"
+GMT $Version - $id hata ayıklama sembolleri
+Derleyici : $($k.Compiler), Qt 6.8.3, Release
+gmt.exe SHA256 : $sha
+(Bu semboller yalnızca bu SHA256'ya sahip gmt.exe ile eşleşir: GMT-$Version-$id-setup.exe içindeki exe.)
+
+$how
+gmt.map: bağlayıcı MAP dosyası; adres -> fonksiyon/nesne eşlemesi (çökme adresini çözmek için).
+"@
+    [IO.File]::WriteAllText((Join-Path $stage 'BENIOKU.txt'), $readme, (New-Object System.Text.UTF8Encoding($true)))
+    $zip = Join-Path $OutDir "GMT-$Version-$id-symbols.zip"
+    if (Test-Path $zip) { Remove-Item -Force $zip }
+    Compress-Archive -Path (Join-Path $stage '*') -DestinationPath $zip
+    "{0}  {1:N1} MB  exe SHA256 {2}" -f $zip, ((Get-Item $zip).Length / 1MB), $sha
 }

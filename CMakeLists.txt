@@ -55,3 +55,32 @@ add_executable(gmt WIN32
 target_link_libraries(gmt PRIVATE gmt_core Qt${QT_VERSION_MAJOR}::Widgets)
 target_include_directories(gmt PRIVATE ${GMT_GEN_DIR})
 add_dependencies(gmt gmt_build_stamp)
+
+# Hata ayıklama sembolleri (Release dahil): çökme analizi için exe'nin yanına
+#   MSVC        → gmt.pdb + gmt.map
+#   LLVM-MinGW  → gmt.pdb (CodeView) + gmt.map
+#   MinGW GCC   → gmt.debug (DWARF, gdb) + gmt.map (GCC PDB üretemez)
+option(GMT_DEBUG_SYMBOLS "Release derlemede PDB/.debug ve MAP üret" ON)
+if(GMT_DEBUG_SYMBOLS)
+    set(GMT_MAP "$<TARGET_FILE_DIR:gmt>/gmt.map")
+    set(GMT_PREFIX_MAP "-ffile-prefix-map=${CMAKE_SOURCE_DIR}=.")
+    if(MSVC)
+        target_compile_options(gmt_core PRIVATE /Zi /FS)
+        target_compile_options(gmt PRIVATE /Zi /FS)
+        target_link_options(gmt PRIVATE /DEBUG:FULL /OPT:REF /OPT:ICF /PDBALTPATH:%_PDB% "/MAP:${GMT_MAP}")
+    elseif(MINGW AND CMAKE_CXX_COMPILER_ID MATCHES "Clang")
+        target_compile_options(gmt_core PRIVATE -g -gcodeview ${GMT_PREFIX_MAP})
+        target_compile_options(gmt PRIVATE -g -gcodeview ${GMT_PREFIX_MAP})
+        target_link_options(gmt PRIVATE "-Wl,--pdb=$<TARGET_FILE_DIR:gmt>/gmt.pdb" "-Wl,-Xlink=-pdbaltpath:%_PDB%" "-Wl,-Map=${GMT_MAP}")
+    elseif(MINGW)
+        target_compile_options(gmt_core PRIVATE -g ${GMT_PREFIX_MAP})
+        target_compile_options(gmt PRIVATE -g ${GMT_PREFIX_MAP})
+        target_link_options(gmt PRIVATE "-Wl,-Map=${GMT_MAP}")
+        add_custom_command(TARGET gmt POST_BUILD
+            COMMAND ${CMAKE_OBJCOPY} --only-keep-debug gmt.exe gmt.debug
+            COMMAND ${CMAKE_STRIP} --strip-debug gmt.exe
+            COMMAND ${CMAKE_OBJCOPY} --add-gnu-debuglink=gmt.debug gmt.exe
+            WORKING_DIRECTORY $<TARGET_FILE_DIR:gmt>
+            COMMENT "Hata ayıklama sembolleri gmt.debug dosyasına ayrılıyor")
+    endif()
+endif()
